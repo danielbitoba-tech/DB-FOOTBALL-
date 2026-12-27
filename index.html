@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB Football</title>
+<meta name="theme-color" content="#006b3f">
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:linear-gradient(160deg,#052e1b,#006b3f 60%,#111);color:#fff;min-height:100vh}
+.wrap{max-width:460px;margin:auto;padding:12px}
+h1{text-align:center;color:#fcd116;margin:8px 0 2px}
+.sub{text-align:center;font-weight:bold}
+.stripe{height:6px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#00c853 66%);border-radius:5px;margin:10px 0}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.menu button{padding:18px 6px;border:2px solid #00ff8855;border-radius:16px;background:#111;color:#fff;font-weight:bold;font-size:15px}
+.menu button.on{background:#fcd116;color:#111}
+.card{background:#111111ee;border:2px solid #00ff88;border-radius:20px;padding:16px;margin-bottom:12px}
+button.big{width:100%;padding:16px;border:0;border-radius:14px;background:#fcd116;color:#111;font-weight:bold;font-size:17px;margin-top:8px}
+.green{background:#00c853!important;color:#fff!important}
+.red{background:#ce1126!important;color:#fff!important}
+select{width:100%;padding:14px;border-radius:12px;border:2px solid #fcd116;background:#222;color:#fff;font-size:16px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;text-align:center;border-bottom:1px solid #333}
+th{color:#fcd116}td:first-child{text-align:left;font-weight:bold}
+tr.me{background:#006b3f}
+.match{background:#222;border-radius:12px;padding:12px;margin:8px 0;text-align:center;font-weight:bold;line-height:1.7}
+.score{font-size:24px;color:#fcd116}
+.out{text-align:center;font-size:20px;font-weight:bold;color:#00ff88;line-height:1.7}
+.hide{display:none}
+#pitch{position:relative;height:340px;border:3px solid #fff;border-radius:16px;margin-top:12px;overflow:hidden;background:#006b3f}
+footer{text-align:center;font-weight:bold;color:#fcd116;padding:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>⚽ DB FOOTBALL</h1>
+<div class="sub">MADE BY DANIEL BITOBA 🇬🇭</div>
+<div class="stripe"></div>
+
+<div class="menu">
+<button class="on" onclick="openComp('ghana',this)">🇬🇭 Ghana Premier League</button>
+<button onclick="openComp('afcon',this)">🌍 African Cup</button>
+<button onclick="openComp('worldcup',this)">🏆 World Cup</button>
+<button onclick="openComp('england',this)">🏴 English Premier League</button>
+<button onclick="openComp('spain',this)">🇪🇸 LaLiga</button>
+<button onclick="openComp('germany',this)">🇩🇪 Germany Bundesliga</button>
+<button onclick="openComp('france',this)">🇫🇷 France Ligue 1</button>
+<button onclick="openComp('ucl',this)">⭐ Champions League</button>
+</div>
+
+<div class="card">
+<h2 id="compTitle">🇬🇭 Ghana Premier League</h2>
+<h3>Choose Your Team</h3>
+<select id="myTeam" onchange="drawTable()"></select>
+<div class="out" id="weekOut">Week 1</div>
+<button class="big" onclick="play()">▶️ PLAY</button>
+<button class="big green" onclick="simulate()">⏩ SIMULATE ALL</button>
+<button class="big red" onclick="resetComp()">🔄 RESET</button>
+</div>
+
+<div class="card" id="tableCard">
+<h3>🏆 League Table</h3>
+<table><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
+<tbody id="tableBody"></tbody></table>
+</div>
+
+<div class="card"><h3>📋 Results</h3><div id="results"><div class="match">Press PLAY</div></div></div>
+
+<div class="card">
+<h3>👤 Player Profile</h3>
+<select id="playerSel" onchange="showPlayer()"></select>
+<div id="playerCard" class="match"></div>
+</div>
+
+<div class="card">
+<h3>🔁 Transfer Window</h3>
+<div class="out" id="moneyOut">Budget: £100M</div>
+<select id="transferSel"></select>
+<button class="big" onclick="buyPlayer()">💰 BUY PLAYER</button>
+<button class="big green" onclick="sellPlayer()">💵 SELL MY PLAYER</button>
+<div id="transferOut" class="match">Transfer window open</div>
+</div>
+
+<div class="card">
+<h3>📋 Formation & Pitch</h3>
+<select id="formationSel" onchange="drawPitch
