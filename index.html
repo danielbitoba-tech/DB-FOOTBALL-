@@ -40,5 +40,123 @@ footer{text-align:center;font-weight:bold;color:#fcd116;padding:14px;line-height
 <h1>⚽ DB FOOTBALL</h1>
 <div class="sub">MADE BY DANIEL BITOBA 🇬🇭</div>
 <div class="stripe"></div>
+  <script>
+function el(id){return document.getElementById(id)}
+var comps={
+ghana:{title:"🇬🇭 Ghana Premier League",type:"league",teams:[["Asante Kotoko",88],["Hearts of Oak",86],["Medeama",84],["Bibiani GoldStars",82],["Nations FC",80],["Samartex",79],["Aduana Stars",78],["Berekum Chelsea",76],["Karela United",74],["Legon Cities",73],["Great Olympics",72],["Dreams FC",75]]},
+england:{title:"🏴 English Premier League",type:"league",teams:[["Man City",94],["Arsenal",92],["Liverpool",91],["Chelsea",88],["Man United",86],["Tottenham",85],["Newcastle",84],["Aston Villa",83],["Brighton",81],["West Ham",79],["Everton",77],["Fulham",78]]},
+spain:{title:"🇪🇸 LaLiga",type:"league",teams:[["Real Madrid",94],["Barcelona",93],["Atletico Madrid",89],["Sevilla",84],["Real Sociedad",83],["Villarreal",82],["Athletic Bilbao",82],["Real Betis",81],["Valencia",79],["Girona",80],["Osasuna",77],["Celta Vigo",76]]},
+germany:{title:"🇩🇪 Germany Bundesliga",type:"league",teams:[["Bayern Munich",93],["Leverkusen",90],["Dortmund",89],["RB Leipzig",87],["Stuttgart",85],["Frankfurt",83],["Freiburg",81],["Wolfsburg",80],["Gladbach",79],["Hoffenheim",78],["Mainz",77],["Augsburg",76]]},
+france:{title:"🇫🇷 France Ligue 1",type:"league",teams:[["PSG",93],["Marseille",86],["Monaco",85],["Lille",84],["Lyon",83],["Nice",81],["Lens",80],["Rennes",79],["Toulouse",77],["Nantes",76],["Strasbourg",76],["Montpellier",74]]},
+afcon:{title:"🌍 African Cup",type:"cup",teams:[["Ghana 🇬🇭",86],["Morocco",89],["Senegal",88],["Nigeria",87],["Egypt",86],["Cameroon",84],["Ivory Coast",85],["Algeria",84],["Mali",82],["South Africa",81],["Tunisia",80],["DR Congo",79]]},
+worldcup:{title:"🏆 World Cup",type:"cup",teams:[["Ghana 🇬🇭",85],["Brazil",92],["Argentina",93],["France",92],["England",90],["Spain",91],["Germany",89],["Portugal",90],["Netherlands",88],["Italy",87],["Morocco",86],["Japan",83]]},
+ucl:{title:"⭐ Champions League",type:"cup",teams:[["Real Madrid",94],["Man City",94],["Bayern Munich",93],["PSG",93],["Barcelona",93],["Arsenal",92],["Liverpool",91],["Inter Milan",90],["Dortmund",89],["Atletico Madrid",89],["Chelsea",88],["Juventus",88]]}
+};
+var current="ghana",teams=[],week=1;
+function openComp(key,btn){
+current=key;
+document.querySelectorAll(".menu button").forEach(function(b){b.classList.remove("on")});
+if(btn)btn.classList.add("on");
+el("compTitle").textContent=comps[key].title;
+el("myTeam").innerHTML="";
+comps[key].teams.forEach(function(t){
+el("myTeam").innerHTML+="<option>"+t[0]+"</option>";
+});
+resetComp();
+}
+function resetComp(){
+teams=comps[current].teams.map(function(t){
+return{name:t[0],power:t[1],p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0};
+});
+week=1;
+var cup=comps[current].type==="cup";
+el("tableCard").classList.toggle("hide",cup);
+el("weekOut").textContent=cup?"Quarter Final to Final":"Week 1 / 22";
+el("results").innerHTML="<div class='match'>Press PLAY</div>";
+drawTable();
+}
+function goals(power,opp){
+var chance=(power-opp)/12+1.35,g=0;
+for(var i=0;i<5;i++)if(Math.random()<chance/3.2)g++;
+return Math.min(g,6);
+}
+function leagueMatch(home,away){
+var hg=goals(home.power+2,away.power);
+var ag=goals(away.power,home.power);
+home.p++;away.p++;
+home.gf+=hg;home.ga+=ag;
+away.gf+=ag;away.ga+=hg;
+if(hg>ag){home.w++;away.l++;home.pts+=3}
+else if(ag>hg){away.w++;home.l++;away.pts+=3}
+else{home.d++;away.d++;home.pts++;away.pts++}
+return "<div class='match'>"+home.name+" <span class='score'>"+hg+" - "+ag+"</span> "+away.name+"</div>";
+}
+function playWeek(){
+if(week>22){alert("Season finished 🏆");return}
+whistle();
+var order=teams.slice().sort(function(){return Math.random()-.5});
+var html="";
+for(var i=0;i<order.length;i+=2){
+html+=leagueMatch(order[i],order[i+1]);
+}
+el("results").innerHTML=html;
+week++;
+el("weekOut").textContent=week>22?"Season Finished 🏆":"Week "+week+" / 22";
+drawTable();
+commentary();
+if(week>22){crowd();alert("🏆 CHAMPION: "+sorted()[0].name)}
+}
+function playCup(){
+whistle();
+var alive=teams.slice().sort(function(){return Math.random()-.5}).slice(0,8);
+var html="";
+var rounds=["Quarter Final","Semi Final","FINAL"];
+rounds.forEach(function(round){
+html+="<div class='match' style='color:#fcd116'>"+round+"</div>";
+var next=[];
+for(var i=0;i<alive.length;i+=2){
+var a=alive[i],b=alive[i+1];
+var ga=goals(a.power,b.power);
+var gb=goals(b.power,a.power);
+if(ga===gb){if(Math.random()<.5)ga++;else gb++}
+var winner=ga>gb?a:b;
+next.push(winner);
+html+="<div class='match'>"+a.name+" <span class='score'>"+ga+" - "+gb+"</span> "+b.name+"<br>Winner: "+winner.name+"</div>";
+}
+alive=next;
+});
+html+="<div class='match' style='font-size:25px;color:#fcd116'>🏆 CHAMPION: "+alive[0].name+"</div>";
+el("results").innerHTML=html;
+el("weekOut").textContent="Tournament Finished 🏆";
+crowd();
+}
+function play(){
+if(comps[current].type==="cup")playCup();
+else playWeek();
+}
+function simulate(){
+if(comps[current].type==="cup"){playCup();return}
+while(week<=22){
+var order=teams.slice().sort(function(){return Math.random()-.5});
+for(var i=0;i<order.length;i+=2)leagueMatch(order[i],order[i+1]);
+week++;
+}
+el("results").innerHTML="<div class='match'>Season simulated ⏩</div>";
+el("weekOut").textContent="Season Finished 🏆";
+drawTable();
+crowd();
+alert("🏆 CHAMPION: "+sorted()[0].name);
+}
+function sorted(){
+return teams.slice().sort(function(a,b){
+return b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf;
+});
+}
+function drawTable(){
+var mine=el("myTeam").value;
+el("tableBody").innerHTML=sorted().map(function(t,i){
+return "<tr class='"+(t.name===mine?"me":"")+"'><td>"+(i+1)+". "+t.name+"</td><td>"+t.p+"</td><td>"+t.w+"</td><td>"+t.d+"</td><td>"+t.l+"</td><td>"+(t.gf-t.ga)+"</td><td><b>"+t.pts+"</b></td></tr>";
+}).join("");
+}
 <button class="big" id="installBtn" onclick="installApp()">📱 INSTALL DB FOOTBALL</button>
 <div class="menu">
