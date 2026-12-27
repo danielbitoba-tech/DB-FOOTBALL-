@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DB Football</title><link rel="manifest" href="manifest.json"><div class="stripe">
-  <div class="stripe"></div>
+<title>DB Football</title>
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#006b3f">
 <meta name="theme-color" content="#006b3f">
 <style>
 *{box-sizing:border-box;font-family:Arial}
@@ -25,7 +24,8 @@ button.big{width:100%;padding:16px;border:0;border-radius:14px;background:#fcd11
 select{width:100%;padding:14px;border-radius:12px;border:2px solid #fcd116;background:#222;color:#fff;font-size:16px;margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 4px;text-align:center;border-bottom:1px solid #333}
-th{color:#fcd116}td:first-child{text-align:left;font-weight:bold}
+th{color:#fcd116}
+td:first-child{text-align:left;font-weight:bold}
 tr.me{background:#006b3f}
 .match{background:#222;border-radius:12px;padding:12px;margin:8px 0;text-align:center;font-weight:bold;line-height:1.7}
 .score{font-size:24px;color:#fcd116}
@@ -39,53 +39,6 @@ footer{text-align:center;font-weight:bold;color:#fcd116;padding:14px;line-height
 <div class="wrap">
 <h1>⚽ DB FOOTBALL</h1>
 <div class="sub">MADE BY DANIEL BITOBA 🇬🇭</div>
-
-  <div class="stripe"></div>
+<div class="stripe"></div>
 <button class="big" id="installBtn" onclick="installApp()">📱 INSTALL DB FOOTBALL</button>
 <div class="menu">
-<button class="on" onclick="openComp('ghana',this)">🇬🇭 Ghana Premier League</button>
-<button onclick="openComp('afcon',this)">🌍 African Cup</button>
-<button onclick="openComp('worldcup',this)">🏆 World Cup</button>
-<button onclick="openComp('england',this)">🏴 English Premier League</button>
-<button onclick="openComp('spain',this)">🇪🇸 LaLiga</button>
-<button onclick="openComp('germany',this)">🇩🇪 Germany Bundesliga</button>
-<button onclick="openComp('france',this)">🇫🇷 France Ligue 1</button>
-<button onclick="openComp('ucl',this)">⭐ Champions League</button>
-</div>
-
-<div class="card">
-<h2 id="compTitle">🇬🇭 Ghana Premier League</h2>
-<h3>Choose Your Team</h3>
-<select id="myTeam" onchange="drawTable()"></select>
-<div class="out" id="weekOut">Week 1</div>
-<button class="big" onclick="play()">▶️ PLAY</button>
-<button class="big green" onclick="simulate()">⏩ SIMULATE ALL</button>
-<button class="big red" onclick="resetComp()">🔄 RESET</button>
-</div>
-
-<div class="card" id="tableCard">
-<h3>🏆 League Table</h3>
-<table><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
-<tbody id="tableBody"></tbody></table>
-</div>
-
-<div class="card"><h3>📋 Results</h3><div id="results"><div class="match">Press PLAY</div></div></div>
-
-<div class="card">
-<h3>👤 Player Profile</h3>
-<select id="playerSel" onchange="showPlayer()"></select>
-<div id="playerCard" class="match"></div>
-</div>
-
-<div class="card">
-<h3>🔁 Transfer Window</h3>
-<div class="out" id="moneyOut">Budget: £100M</div>
-<select id="transferSel"></select>
-<button class="big" onclick="buyPlayer()">💰 BUY PLAYER</button>
-<button class="big green" onclick="sellPlayer()">💵 SELL MY PLAYER</button>
-<div id="transferOut" class="match">Transfer window open</div>
-</div>
-
-<div class="card">
-<h3>📋 Formation & Pitch</h3>
-<select id="formationSel" onchange="drawPitch
