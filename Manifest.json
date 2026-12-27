@@ -1,0 +1,11 @@
+{
+"name":"DB Football",
+"short_name":"DB Football",
+"start_url":"./index.html",
+"display":"standalone",
+"background_color":"#052e1b",
+"theme_color":"#006b3f",
+"icons":[
+{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+]
+}
