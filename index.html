@@ -40,6 +40,82 @@ footer{text-align:center;font-weight:bold;color:#fcd116;padding:14px;line-height
 <h1>⚽ DB FOOTBALL</h1>
 <div class="sub">MADE BY DANIEL BITOBA 🇬🇭</div>
 <div class="stripe"></div>
+ button class="big" id="installBtn" onclick="installApp()">📱 INSTALL DB FOOTBALL</button>
+<div class="menu">
+<button class="on" onclick="openComp('ghana',this)">🇬🇭 Ghana Premier League</button>
+<button onclick="openComp('afcon',this)">🌍 African Cup</button>
+<button onclick="openComp('worldcup',this)">🏆 World Cup</button>
+<button onclick="openComp('england',this)">🏴 English Premier League</button>
+<button onclick="openComp('spain',this)">🇪🇸 LaLiga</button>
+<button onclick="openComp('germany',this)">🇩🇪 Germany Bundesliga</button>
+<button onclick="openComp('france',this)">🇫🇷 France Ligue 1</button>
+<button onclick="openComp('ucl',this)">⭐ Champions League</button>
+</div>
+<div class="card">
+<h2 id="compTitle">🇬🇭 Ghana Premier League</h2>
+<h3>Choose Your Team</h3>
+<select id="myTeam" onchange="drawTable()"></select>
+<div class="out" id="weekOut">Week 1</div>
+<button class="big" onclick="play()">▶️ PLAY</button>
+<button class="big green" onclick="simulate()">⏩ SIMULATE ALL</button>
+<button class="big red" onclick="resetComp()">🔄 RESET</button>
+</div>
+<div class="card" id="tableCard">
+<h3>🏆 League Table</h3>
+<table>
+<thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+<div class="card">
+<h3>📋 Results</h3>
+<div id="results"><div class="match">Press PLAY</div></div>
+</div>
+<div class="card">
+<h3>👤 Player Profile</h3>
+<select id="playerSel" onchange="showPlayer()"></select>
+<div id="playerCard" class="match"></div>
+</div>
+<div class="card">
+<h3>🔁 Transfer Window</h3>
+<div class="out" id="moneyOut">Budget: £100M</div>
+<select id="transferSel"></select>
+<button class="big" onclick="buyPlayer()">💰 BUY PLAYER</button>
+<button class="big green" onclick="sellPlayer()">💵 SELL MY PLAYER</button>
+<div id="transferOut" class="match">Transfer window open</div>
+</div>
+<div class="card">
+<h3>📋 Formation & Pitch</h3>
+<select id="formationSel" onchange="drawPitch()">
+<option>4-3-3</option><option>4-4-2</option><option>3-5-2</option>
+<option>4-2-3-1</option><option>5-3-2</option>
+</select>
+<select id="pitchSel" onchange="drawPitch()">
+<option value="#006b3f">🟢 Green Pitch</option>
+<option value="#0b3d91">🔵 Blue Pitch</option>
+<option value="#7a3b00">🟤 Dry Pitch</option>
+<option value="#111111">⚫ Night Pitch</option>
+</select>
+<div id="pitch"></div>
+</div>
+<div class="card">
+<h3>🔊 Sound & Commentary</h3>
+<button class="big" onclick="whistle()">📯 WHISTLE</button>
+<button class="big green" onclick="crowd()">🎉 CROWD GOAL</button>
+<button class="big" onclick="commentary()">🎙️ COMMENTARY</button>
+<div id="commentaryOut" class="match">Commentary ready</div>
+</div>
+<div class="card">
+<h3>🏃 Training</h3>
+<div class="out" id="trainScore">Training Score: 0</div>
+<button class="big" onclick="train('Free Kick')">🎯 FREE KICK</button>
+<button class="big green" onclick="train('Corner Kick')">🚩 CORNER KICK</button>
+<button class="big" onclick="train('Penalty Kick')">⚽ PENALTY KICK</button>
+<button class="big green" onclick="train('Skills')">🪄 SKILLS</button>
+<div id="trainOut" class="match">Choose training</div>
+</div>
+<footer>DB FOOTBALL<br>GHANA 🇬🇭</footer>
+</div>
   <script>
 function el(id){return document.getElementById(id)}
 var comps={
