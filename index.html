@@ -158,5 +158,149 @@ el("tableBody").innerHTML=sorted().map(function(t,i){
 return "<tr class='"+(t.name===mine?"me":"")+"'><td>"+(i+1)+". "+t.name+"</td><td>"+t.p+"</td><td>"+t.w+"</td><td>"+t.d+"</td><td>"+t.l+"</td><td>"+(t.gf-t.ga)+"</td><td><b>"+t.pts+"</b></td></tr>";
 }).join("");
 }
+ var players=[
+["Mohammed Kudus","Ghana",88,65],
+["Antoine Semenyo","Ghana",85,55],
+["Thomas Partey","Ghana",84,35],
+["Jordan Ayew","Ghana",80,18],
+["Erling Haaland","Man City",94,180],
+["Kylian Mbappe","Real Madrid",94,180],
+["Lamine Yamal","Barcelona",92,180],
+["Bukayo Saka","Arsenal",89,120],
+["Mohamed Salah","Liverpool",92,55],
+["Victor Osimhen","Nigeria",90,75],
+["Vinicius Jr","Real Madrid",92,170],
+["Jude Bellingham","Real Madrid",92,180]
+];
+var budget=100,myPlayers=[],trainScore=0;
+players.forEach(function(p){
+el("playerSel").innerHTML+="<option>"+p[0]+"</option>";
+el("transferSel").innerHTML+="<option>"+p[0]+" - £"+p[3]+"M</option>";
+});
+function showPlayer(){
+var p=players[el("playerSel").selectedIndex];
+el("playerCard").innerHTML="⭐ "+p[0]+"<br>Team/Country: "+p[1]+"<br>Rating: "+p[2]+"<br>Value: £"+p[3]+"M";
+}
+function buyPlayer(){
+var p=players[el("transferSel").selectedIndex];
+if(myPlayers.indexOf(p[0])>-1){
+el("transferOut").textContent="Already in your team";
+return;
+}
+if(budget<p[3]){
+el("transferOut").textContent="❌ Not enough money";
+return;
+}
+budget-=p[3];
+myPlayers.push(p[0]);
+el("moneyOut").textContent="Budget: £"+budget+"M";
+el("transferOut").innerHTML="✅ Signed "+p[0]+"<br>My Players: "+myPlayers.join(", ");
+crowd();
+}
+function sellPlayer(){
+if(!myPlayers.length){
+el("transferOut").textContent="No player to sell";
+return;
+}
+var name=myPlayers.pop();
+var p=players.find(function(x){return x[0]===name});
+budget+=p[3];
+el("moneyOut").textContent="Budget: £"+budget+"M";
+el("transferOut").textContent="💵 Sold "+name+" for £"+p[3]+"M";
+}
+function drawPitch(){
+var rows=el("formationSel").value.split("-").map(Number);
+var pitch=el("pitch");
+pitch.style.background=el("pitchSel").value;
+pitch.innerHTML="<div style='position:absolute;left:0;right:0;top:50%;border-top:2px solid #fff'></div><div style='position:absolute;left:50%;top:50%;width:90px;height:90px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%)'></div>";
+function dot(x,y,label){
+pitch.innerHTML+="<div style='position:absolute;left:"+x+"%;top:"+y+"%;transform:translate(-50%,-50%);background:#fcd116;color:#111;width:34px;height:34px;border-radius:50%;text-align:center;line-height:34px;font-weight:bold;font-size:12px'>"+label+"</div>";
+}
+dot(50,92,"GK");
+rows.forEach(function(count,r){
+var y=rows.length===1?50:72-r*(58/(rows.length-1));
+for(var i=0;i<count;i++){
+dot((i+1)*(100/(count+1)),y,"●");
+}
+});
+}
+var audio;
+function tone(freq,time){
+try{
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+var o=audio.createOscillator();
+var g=audio.createGain();
+o.frequency.value=freq;
+o.connect(g);
+g.connect(audio.destination);
+g.gain.value=.15;
+o.start();
+o.stop(audio.currentTime+time);
+}catch(e){}
+}
+function whistle(){
+tone(2200,.35);
+setTimeout(function(){tone(2200,.5)},400);
+}
+function crowd(){
+[523,659,784,1046].forEach(function(f,i){
+setTimeout(function(){tone(f,.35)},i*160);
+});
+speak("Goal! The crowd goes wild!");
+}
+function speak(text){
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance(text);
+u.rate=1.05;
+speechSynthesis.speak(u);
+}
+}
+function commentary(){
+var lines=[
+"What a match! The fans are singing!",
+"He shoots, what a goal!",
+"Ghana is attacking with speed!",
+"The goalkeeper makes a big save!",
+"This is football at its best!"
+];
+var text=lines[Math.floor(Math.random()*lines.length)];
+el("commentaryOut").textContent="🎙️ "+text;
+speak(text);
+}
+function train(type){
+var win=Math.random()<.55;
+var messages={
+"Free Kick":win?"🎯 GOAL! Top corner!":"🧤 Goalkeeper saved it",
+"Corner Kick":win?"🚩 GOAL! Header from corner!":"🛡️ Defender cleared it",
+"Penalty Kick":win?"⚽ GOAL! Penalty scored!":"❌ Penalty missed",
+"Skills":win?"🪄 Beautiful skill! Defender beaten!":"😅 Tackled, try again"
+};
+if(win)trainScore+=10;
+el("trainScore").textContent="Training Score: "+trainScore;
+el("trainOut").textContent=messages[type];
+if(win)crowd();else whistle();
+}
+showPlayer();
+drawPitch();
+openComp("ghana",document.querySelector(".menu button"));
+var installPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+e.preventDefault();
+installPrompt=e;
+});
+function installApp(){
+if(installPrompt){
+installPrompt.prompt();
+}else{
+alert("Tap browser menu then Add to Home screen / Install app");
+}
+}
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>   
 <button class="big" id="installBtn" onclick="installApp()">📱 INSTALL DB FOOTBALL</button>
 <div class="menu">
